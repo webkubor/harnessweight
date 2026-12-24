@@ -72,7 +72,7 @@ test("server forwards host input.directory to its usage and tools readers", asyn
       assert.equal(body.sources.usageLog, ${JSON.stringify(join(directory, "usage.jsonl"))})
       assert.equal(body.sources.toolsLog, ${JSON.stringify(join(directory, "harnessweight", "tools.jsonl"))})
       process.exit(0)
-    `], { encoding: "utf8", timeout: 10000 })
+    `], { encoding: "utf8", timeout: 10000, env: { ...process.env, HOME: directory, USERPROFILE: directory } })
     assert.equal(result.status, 0, result.stderr || String(result.error || ""))
   } finally {
     rmSync(directory, { recursive: true, force: true })

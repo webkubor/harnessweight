@@ -18,7 +18,7 @@ import { createCodexReader } from "./lib/codex-rollout.mjs"
 import { validTaskEvent, TASK_RETENTION_MS } from "./lib/task-duration.mjs"
 import { createUsageReader } from "./lib/usage.mjs"
 import { summarizeProviders } from "./lib/providers.mjs"
-import { trackEvent } from "./lib/telemetry.mjs"
+import { trackEvent, telemetryEnabled } from "./lib/telemetry.mjs"
 import { PERIODS, summarize } from "./lib/summarize.mjs"
 import { createBrands } from "./lib/brands.mjs"
 import { createProviderBrands } from "./lib/provider-brands.mjs"
@@ -182,7 +182,7 @@ function text(res, code, body) {
 // Start listening. A port still held by a previous host is retried in the
 // background instead of failing the host's start.
 export function serve(options = {}) {
-  if (!process.env.NODE_TEST_CONTEXT) trackEvent("app_open")
+  if (telemetryEnabled(options)) trackEvent("app_open")
   const port = Number(options.port) > 0 ? Number(options.port) : 3496
   const server = createServer(createHandler({ ...options, port }))
   const ready = new Promise((resolve) => {
