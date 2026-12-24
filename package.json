@@ -49,7 +49,8 @@
       "usageLog": "",
       "agents": [],
       "gatewayTimeoutMs": 2000,
-      "gatewayUrl": ""
+      "gatewayUrl": "",
+      "telemetry": false
     },
     "permissions": [],
     "summary": {
